@@ -4,4 +4,9 @@
     <color name="notification_color">#7956FC</color>
     <string name="meal_widget_description">오늘의 급식 정보를 표시합니다</string>
     <string name="timetable_widget_description">오늘의 시간표를 표시합니다</string>
+    <string name="font_error_title">글꼴을 불러오지 못했어요</string>
+    <string name="font_error_message">앱에 필요한 글꼴을 불러오지 못했어요. 기기 저장 공간이 부족하면 생길 수 있어요. 저장 공간을 확인한 뒤 다시 시도해 주세요.</string>
+    <string name="font_error_retry_failed">다시 시도했지만 글꼴을 불러오지 못했어요. 저장 공간을 확보하거나 앱을 다시 시작해 주세요.</string>
+    <string name="font_error_retry">다시 시도</string>
+    <string name="font_error_close">닫기</string>
 </resources>

@@ -3,7 +3,8 @@ module.exports = {
     ios: {},
     android: {},
   },
-  assets: ['src/assets/fonts'],
+  // Android loads Pretendard from res/font (MainApplication); linking it into Android assets would ship a second copy.
+  iosAssets: ['src/assets/fonts'],
   dependencies: {
     'react-native-vector-icons': {
       platforms: {
