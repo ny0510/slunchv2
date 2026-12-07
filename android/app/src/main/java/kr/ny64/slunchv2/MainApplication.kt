@@ -30,10 +30,8 @@ class MainApplication : Application(), ReactApplication {
 
   override fun onCreate() {
     super.onCreate()
-    // Without this, React Native only looks for assets/fonts/pretendard{,_bold}.ttf and ignores fontWeight.
-    // A failure must not crash the process: widgets, pushes and WorkManager jobs also start here.
-    // MainActivity shows FontErrorActivity instead of React Native while fontLoadError is set.
-    loadPretendard(this)
+    // Pretendard is loaded in MainActivity, not here: widgets, pushes and WorkManager jobs also
+    // start the process and never draw React Native text.
     SoLoader.init(this, OpenSourceMergedSoMapping)
     if (BuildConfig.IS_NEW_ARCHITECTURE_ENABLED) {
       // If you opted-in for the New Architecture, we load the native entry point for this app.
@@ -45,20 +43,23 @@ class MainApplication : Application(), ReactApplication {
     private const val TAG = "MainApplication"
     private const val FONT_FAMILY = "pretendard"
 
-    /** The error from the last failed attempt to register Pretendard, or null once it is registered. */
+    /** True once Pretendard is registered with React Native in this process. */
     @Volatile
-    var fontLoadError: Throwable? = null
+    var isPretendardLoaded = false
       private set
 
     /**
-     * Registers the Pretendard family with React Native. On Android 7 AndroidX first copies the
-     * variable font into cacheDir, which fails when internal storage is nearly full.
+     * Registers the Pretendard family with React Native, unless this process already did. Without
+     * it, React Native only looks for assets/fonts/pretendard{,_bold}.ttf and ignores fontWeight.
+     * On Android 7 AndroidX first copies the variable font into cacheDir, which fails when internal
+     * storage is nearly full.
      *
      * @return true if the family is registered.
      */
     fun loadPretendard(context: Context): Boolean {
+      if (isPretendardLoaded) return true
       val manager = ReactFontManager.getInstance()
-      fontLoadError =
+      val error =
           try {
             manager.addCustomFont(context, FONT_FAMILY, R.font.pretendard)
             if (FONT_FAMILY in manager.customFontFamilies) null
@@ -66,8 +67,9 @@ class MainApplication : Application(), ReactApplication {
           } catch (e: Exception) {
             e
           }
-      fontLoadError?.let { Log.e(TAG, "Failed to load the Pretendard font", it) }
-      return fontLoadError == null
+      if (error != null) Log.e(TAG, "Failed to load the Pretendard font", error)
+      isPretendardLoaded = error == null
+      return isPretendardLoaded
     }
   }
 }

@@ -17,9 +17,9 @@ class MainActivity : ReactActivity() {
   override fun getMainComponentName(): String = "slunchv2"
 
   override fun onCreate(savedInstanceState: Bundle?) {
-    // The process often outlives the error screen, so try again when the app is reopened.
-    if (MainApplication.fontLoadError != null) MainApplication.loadPretendard(applicationContext)
-    if (MainApplication.fontLoadError != null) {
+    // Loads the font on the first launch in this process. The process often outlives the error
+    // screen, so a reopened app tries again.
+    if (!MainApplication.loadPretendard(applicationContext)) {
       // The delegate below skips loadApp, so React Native never starts. Finishing here skips
       // onResume, so the React host only sees onCreate and onDestroy.
       super.onCreate(null)
@@ -51,7 +51,7 @@ class MainActivity : ReactActivity() {
   override fun createReactActivityDelegate(): ReactActivityDelegate =
       object : DefaultReactActivityDelegate(this, mainComponentName, fabricEnabled) {
         override fun loadApp(appKey: String?) {
-          if (MainApplication.fontLoadError == null) super.loadApp(appKey)
+          if (MainApplication.isPretendardLoaded) super.loadApp(appKey)
         }
       }
 }

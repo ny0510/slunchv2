@@ -15,7 +15,9 @@ class FontErrorActivity : Activity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
-    if (MainApplication.fontLoadError == null) {
+    // Also covers a process the system restarted straight into this screen, where nothing has tried
+    // to load the font yet.
+    if (MainApplication.loadPretendard(applicationContext)) {
       openApp()
       return
     }
