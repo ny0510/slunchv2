@@ -40,6 +40,13 @@ class FontErrorActivity : Activity() {
     dialog = shown
   }
 
+  override fun onRestart() {
+    super.onRestart()
+    // A widget or notification can open MainActivity on top of this screen once storage is freed.
+    // When the user comes back here from that working app, there is nothing left to report.
+    if (MainApplication.isPretendardLoaded) finish()
+  }
+
   private fun openApp() {
     dialog?.dismiss()
     dialog = null
