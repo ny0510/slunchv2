@@ -43,6 +43,12 @@
             </intent-filter>
         </activity>
 
+        <!-- Shown instead of React Native when the Pretendard font fails to load -->
+        <activity
+            android:name=".FontErrorActivity"
+            android:label="@string/app_name"
+            android:exported="false" />
+
         <!-- 급식 위젯 -->
         <receiver android:name=".widget.meal.MealWidgetProvider"
             android:exported="false">

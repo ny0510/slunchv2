@@ -1,5 +1,6 @@
 package kr.ny64.slunchv2
 
+import android.content.Intent
 import android.os.Bundle
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
@@ -16,6 +17,18 @@ class MainActivity : ReactActivity() {
   override fun getMainComponentName(): String = "slunchv2"
 
   override fun onCreate(savedInstanceState: Bundle?) {
+    // Loads the font on the first launch in this process. The process often outlives the error
+    // screen, so a reopened app tries again.
+    if (!MainApplication.loadPretendard(applicationContext)) {
+      // The delegate below skips loadApp, so React Native never starts. Finishing here skips
+      // onResume, so the React host only sees onCreate and onDestroy.
+      super.onCreate(null)
+      startActivity(
+          Intent(this, FontErrorActivity::class.java)
+              .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
+      finish()
+      return
+    }
     SplashView.showSplashView(this) // Show the splash screen
     super.onCreate(null)
   }
@@ -36,5 +49,9 @@ class MainActivity : ReactActivity() {
    * which allows you to enable New Architecture with a single boolean flags [fabricEnabled]
    */
   override fun createReactActivityDelegate(): ReactActivityDelegate =
-      DefaultReactActivityDelegate(this, mainComponentName, fabricEnabled)
+      object : DefaultReactActivityDelegate(this, mainComponentName, fabricEnabled) {
+        override fun loadApp(appKey: String?) {
+          if (MainApplication.isPretendardLoaded) super.loadApp(appKey)
+        }
+      }
 }

@@ -1,102 +1,34 @@
-# Add project specific ProGuard rules here.
-# By default, the flags in this file are appended to flags specified
-# in /usr/local/Cellar/android-sdk/24.3.3/tools/proguard/proguard-android.txt
-# You can edit the include path and order by changing the proguardFiles
-# directive in build.gradle.
+# Project-specific R8 rules.
 #
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Libraries ship their own consumer keep rules (React Native, AndroidX, Firebase,
+# Play services, Sentry, OkHttp, Kotlin coroutines), and AGP adds them to the build.
+# Do not add package-wide rules such as `-keep class androidx.** { *; }` here:
+# they stop R8 from shrinking, optimizing and renaming that code, and Google Play
+# requires at least 25% on each of those scores for apps with more than 10 MB of DEX.
+# Keep only what this app loads by reflection or JNI.
 
-# Add any project specific keep options here:
-
-# Widget 클래스들 보호
+# 위젯: AppWidgetProvider, RemoteViewsService, Worker 클래스는 매니페스트/WorkManager가 이름으로 생성
 -keep class kr.ny64.slunchv2.widget.** { *; }
--keepclassmembers class kr.ny64.slunchv2.widget.** { *; }
-
-# WidgetBridgeModule 보호
--keep class kr.ny64.slunchv2.widget.WidgetBridgeModule { *; }
--keepclassmembers class kr.ny64.slunchv2.widget.WidgetBridgeModule { *; }
-
-# AppWidgetProvider 관련 클래스 보호
 -keep public class * extends android.appwidget.AppWidgetProvider { *; }
 
-# OkHttp 관련 규칙
+# 앱 진입점
+-keep class kr.ny64.slunchv2.MainActivity { *; }
+-keep class kr.ny64.slunchv2.MainApplication { *; }
+
+# Hermes: 네이티브 코드가 이름으로 호출
+-keep class com.facebook.hermes.unicode.** { *; }
+
+# 빌드 경고 무시 (keep 규칙과 무관, 누락 클래스 경고만 끔)
 -dontwarn okhttp3.**
 -dontwarn okio.**
 -dontwarn javax.annotation.**
 -dontwarn org.conscrypt.**
--keepnames class okhttp3.internal.publicsuffix.PublicSuffixDatabase
--keep class okhttp3.** { *; }
--keep interface okhttp3.** { *; }
--keep class okio.** { *; }
-
-# JSON 파싱 관련
--keep class org.json.** { *; }
-
-# React Native 모듈 관련
--keepclassmembers class * {
-    @com.facebook.react.bridge.ReactMethod <methods>;
-}
--keep @com.facebook.proguard.annotations.DoNotStrip class *
--keep @com.facebook.common.internal.DoNotStrip class *
--keep @com.facebook.proguard.annotations.KeepGettersAndSetters class *
--keepclassmembers @com.facebook.proguard.annotations.KeepGettersAndSetters class * {
-  void set*(***);
-  *** get*();
-}
--keep class * extends com.facebook.react.bridge.JavaScriptModule { *; }
--keep class * extends com.facebook.react.bridge.NativeModule { *; }
--keepclassmembers,includedescriptorclasses class * { native <methods>; }
--keepclassmembers class *  { @com.facebook.react.uimanager.annotations.ReactProp <methods>; }
--keepclassmembers class *  { @com.facebook.react.uimanager.annotations.ReactPropGroup <methods>; }
 -dontwarn com.facebook.react.**
--keep,includedescriptorclasses class com.facebook.react.bridge.CatalystInstanceImpl { *; }
--keep,includedescriptorclasses class com.facebook.react.bridge.JavaScriptExecutor { *; }
--keep,includedescriptorclasses class com.facebook.react.bridge.queue.NativeRunnable { *; }
--keep,includedescriptorclasses class com.facebook.react.bridge.ReadableType { *; }
-
-# Native 메서드 보호
--keepclassmembers class * {
-    native <methods>;
-}
-
-# Kotlin 관련 보호
--keep class kotlin.Metadata { *; }
 -dontwarn kotlin.**
--keepclassmembers class **$WhenMappings {
-    <fields>;
-}
--keepclassmembers class kotlin.Metadata {
-    public <methods>;
-}
--keep class kotlin.** { *; }
--keep class kotlin.reflect.** { *; }
--dontwarn kotlin.reflect.**
--keepattributes RuntimeVisibleAnnotations
-
-# MainActivity 보호
--keep class kr.ny64.slunchv2.MainActivity { *; }
--keep class kr.ny64.slunchv2.MainApplication { *; }
-
-# Firebase 관련
--keep class com.google.firebase.** { *; }
--keep class com.google.android.gms.** { *; }
 -dontwarn com.google.firebase.**
 -dontwarn com.google.android.gms.**
-
-# Sentry 관련
--keep class io.sentry.** { *; }
 -dontwarn io.sentry.**
-
-# AndroidX 관련
--keep class androidx.** { *; }
 -dontwarn androidx.**
-
-# Hermes 관련
--keep class com.facebook.hermes.unicode.** { *; }
--keep class com.facebook.jni.** { *; }
-
-# R8 관련 경고 무시
 -dontwarn java.lang.invoke.StringConcatFactory
 
 # 속성 유지

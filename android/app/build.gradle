@@ -88,6 +88,12 @@ android {
         versionCode 54
         versionName "0.20.0"
     }
+    androidResources {
+        // res/font-v26/pretendard.xml points nine weights at one variable font.
+        // Stored uncompressed, each weight maps the same file instead of inflating
+        // its own ~6.7 MB copy on the main thread at startup.
+        noCompress += ["ttf"]
+    }
     signingConfigs {
         release {
             if (System.getenv("RN_UPLOAD_STORE_FILE")) {
@@ -110,8 +116,6 @@ android {
             signingConfig signingConfigs.debug
         }
         release {
-            shrinkResources enableProguardInReleaseBuilds
-            
             // Caution! In production, you need to generate your own keystore file.
             // see https://reactnative.dev/docs/signed-apk-android.
             signingConfig signingConfigs.release
@@ -132,7 +136,7 @@ dependencies {
 
     // HTTP client for widget
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
-    implementation("org.json:json:20231013")
+    // org.json comes from the Android platform; a bundled copy is never loaded.
 
     // WorkManager for background tasks
     implementation("androidx.work:work-runtime-ktx:2.9.0")

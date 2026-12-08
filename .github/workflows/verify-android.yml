@@ -230,6 +230,13 @@ jobs:
           assert 'AndroidManifest.xml' in apk_names and any(name.endswith('.dex') for name in apk_names), 'APK missing manifest or dex'
           assert any(name.startswith('lib/arm64-v8a/') and name.endswith('.so') for name in apk_names), 'APK missing ARM64 native library'
           assert 'base/manifest/AndroidManifest.xml' in aab_names and any(name.startswith('base/lib/arm64-v8a/') and name.endswith('.so') for name in aab_names), 'AAB missing manifest or ARM64 native library'
+          # Every font-v26 weight maps the one variable font; compressed, each would inflate its own copy.
+          fonts = [info for info in apk.infolist() if info.filename.endswith('.ttf')]
+          assert fonts, 'APK has no .ttf font'
+          compressed = [info.filename for info in fonts if info.compress_type != zipfile.ZIP_STORED]
+          assert not compressed, f'APK stores fonts compressed: {compressed}'
+          # AGP writes each noCompress extension as a case-insensitive glob: ttf -> **[tT][tT][fF].
+          assert b'[tT][tT][fF]' in aab.read('BundleConfig.pb'), 'AAB BundleConfig does not keep .ttf uncompressed'
           PY
           signer="$ANDROID_HOME/build-tools/37.0.0/apksigner"
           [[ -x "$signer" ]] || signer=$(command -v apksigner)

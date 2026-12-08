@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Pretendard as one variable font (wght 45-930). Each entry picks an instance of the
+  same file, so one 6.7 MB file covers all nine weights.
+  Registered in MainApplication with ReactFontManager.addCustomFont, so React Native
+  resolves fontFamily 'pretendard' + fontWeight through this family:
+  Android 9+ gets every weight, Android 8 gets regular and bold.
+  Android 7 uses font/pretendard.xml (regular plus synthetic bold).
+-->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+>
+    <font android:fontStyle="normal" android:fontWeight="100" android:font="@font/pretendard_variable" android:fontVariationSettings="'wght' 100"
+        app:fontStyle="normal" app:fontWeight="100" app:font="@font/pretendard_variable" app:fontVariationSettings="'wght' 100" />
+    <font android:fontStyle="normal" android:fontWeight="200" android:font="@font/pretendard_variable" android:fontVariationSettings="'wght' 200"
+        app:fontStyle="normal" app:fontWeight="200" app:font="@font/pretendard_variable" app:fontVariationSettings="'wght' 200" />
+    <font android:fontStyle="normal" android:fontWeight="300" android:font="@font/pretendard_variable" android:fontVariationSettings="'wght' 300"
+        app:fontStyle="normal" app:fontWeight="300" app:font="@font/pretendard_variable" app:fontVariationSettings="'wght' 300" />
+    <font android:fontStyle="normal" android:fontWeight="400" android:font="@font/pretendard_variable" android:fontVariationSettings="'wght' 400"
+        app:fontStyle="normal" app:fontWeight="400" app:font="@font/pretendard_variable" app:fontVariationSettings="'wght' 400" />
+    <font android:fontStyle="normal" android:fontWeight="500" android:font="@font/pretendard_variable" android:fontVariationSettings="'wght' 500"
+        app:fontStyle="normal" app:fontWeight="500" app:font="@font/pretendard_variable" app:fontVariationSettings="'wght' 500" />
+    <font android:fontStyle="normal" android:fontWeight="600" android:font="@font/pretendard_variable" android:fontVariationSettings="'wght' 600"
+        app:fontStyle="normal" app:fontWeight="600" app:font="@font/pretendard_variable" app:fontVariationSettings="'wght' 600" />
+    <font android:fontStyle="normal" android:fontWeight="700" android:font="@font/pretendard_variable" android:fontVariationSettings="'wght' 700"
+        app:fontStyle="normal" app:fontWeight="700" app:font="@font/pretendard_variable" app:fontVariationSettings="'wght' 700" />
+    <font android:fontStyle="normal" android:fontWeight="800" android:font="@font/pretendard_variable" android:fontVariationSettings="'wght' 800"
+        app:fontStyle="normal" app:fontWeight="800" app:font="@font/pretendard_variable" app:fontVariationSettings="'wght' 800" />
+    <font android:fontStyle="normal" android:fontWeight="900" android:font="@font/pretendard_variable" android:fontVariationSettings="'wght' 900"
+        app:fontStyle="normal" app:fontWeight="900" app:font="@font/pretendard_variable" app:fontVariationSettings="'wght' 900" />
+</font-family>
