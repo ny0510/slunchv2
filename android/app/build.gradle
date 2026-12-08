@@ -85,8 +85,8 @@ android {
         applicationId "kr.ny64.slunchv2"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 54
-        versionName "0.20.0"
+        versionCode 55
+        versionName "0.20.1"
     }
     androidResources {
         // res/font-v26/pretendard.xml points nine weights at one variable font.
