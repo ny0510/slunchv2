@@ -235,7 +235,8 @@ jobs:
           assert fonts, 'APK has no .ttf font'
           compressed = [info.filename for info in fonts if info.compress_type != zipfile.ZIP_STORED]
           assert not compressed, f'APK stores fonts compressed: {compressed}'
-          assert b'ttf' in aab.read('BundleConfig.pb'), 'AAB BundleConfig does not keep .ttf uncompressed'
+          # AGP writes each noCompress extension as a case-insensitive glob: ttf -> **[tT][tT][fF].
+          assert b'[tT][tT][fF]' in aab.read('BundleConfig.pb'), 'AAB BundleConfig does not keep .ttf uncompressed'
           PY
           signer="$ANDROID_HOME/build-tools/37.0.0/apksigner"
           [[ -x "$signer" ]] || signer=$(command -v apksigner)
