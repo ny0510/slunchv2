@@ -141,6 +141,11 @@ dependencies {
     // WorkManager for background tasks
     implementation("androidx.work:work-runtime-ktx:2.9.0")
 
+    // react-native-screens asks for Material 1.13.0, whose BottomSheetDialog calls
+    // Window.setStatusBarColor on Android 15+, which Play flags. 1.14.0 skips it there.
+    // Drop this once react-native-screens depends on 1.14.0 or newer.
+    implementation("com.google.android.material:material:1.14.0")
+
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")
     } else {
