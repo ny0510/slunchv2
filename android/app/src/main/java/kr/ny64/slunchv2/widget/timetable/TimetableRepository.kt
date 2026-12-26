@@ -114,19 +114,17 @@ class TimetableRepository(private val context: Context) {
             override fun onResponse(call: Call, response: Response) {
                 response.use {
                     if (response.isSuccessful) {
-                        val body = response.body?.string()
-                        if (body != null) {
-                            val todayStr = SimpleDateFormat("yyyyMMdd", Locale.KOREA).format(Date())
-                            cachePrefs.edit()
-                                .putString(cacheKey, body)
-                                .putString("last_updated_$cacheKey", todayStr)
-                                .apply()
-                            
-                            val parsed = parseTimetableData(body, dayOfWeek)
-                            if (parsed != null) {
-                                callback(TimetableResult(parsed, displayDate, dayOffset))
-                                return
-                            }
+                        val body = response.body.string()
+                        val todayStr = SimpleDateFormat("yyyyMMdd", Locale.KOREA).format(Date())
+                        cachePrefs.edit()
+                            .putString(cacheKey, body)
+                            .putString("last_updated_$cacheKey", todayStr)
+                            .apply()
+
+                        val parsed = parseTimetableData(body, dayOfWeek)
+                        if (parsed != null) {
+                            callback(TimetableResult(parsed, displayDate, dayOffset))
+                            return
                         }
                     }
                     
@@ -190,18 +188,14 @@ class TimetableRepository(private val context: Context) {
                     }
 
                     try {
-                        val body = response.body?.string()
-                        if (body != null) {
-                            val todayStr = SimpleDateFormat("yyyyMMdd", Locale.KOREA).format(Date())
-                            cachePrefs.edit()
-                                .putString(cacheKey, body)
-                                .putString("last_updated_$cacheKey", todayStr)
-                                .apply()
-                            val result = parseWeeklyTimetableData(body, isNextWeek)
-                            callback(result)
-                        } else {
-                            callback(null)
-                        }
+                        val body = response.body.string()
+                        val todayStr = SimpleDateFormat("yyyyMMdd", Locale.KOREA).format(Date())
+                        cachePrefs.edit()
+                            .putString(cacheKey, body)
+                            .putString("last_updated_$cacheKey", todayStr)
+                            .apply()
+                        val result = parseWeeklyTimetableData(body, isNextWeek)
+                        callback(result)
                     } catch (e: Exception) {
                         if (cachedData != null) {
                             callback(parseWeeklyTimetableData(cachedData, isNextWeek))
@@ -245,15 +239,13 @@ class TimetableRepository(private val context: Context) {
             override fun onResponse(call: Call, response: Response) {
                 response.use {
                     if (response.isSuccessful) {
-                        val body = response.body?.string()
-                        if (body != null) {
-                            val todayStr = SimpleDateFormat("yyyyMMdd", Locale.KOREA).format(Date())
-                            cachePrefs.edit()
-                                .putString(cacheKey, body)
-                                .putString("last_updated_$cacheKey", todayStr)
-                                .apply()
-                            success = true
-                        }
+                        val body = response.body.string()
+                        val todayStr = SimpleDateFormat("yyyyMMdd", Locale.KOREA).format(Date())
+                        cachePrefs.edit()
+                            .putString(cacheKey, body)
+                            .putString("last_updated_$cacheKey", todayStr)
+                            .apply()
+                        success = true
                     }
                 }
                 latch.countDown()

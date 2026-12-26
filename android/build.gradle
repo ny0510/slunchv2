@@ -3,22 +3,22 @@ buildscript {
         buildToolsVersion = "37.0.0"
         minSdkVersion = 24
         compileSdkVersion = 37
-        targetSdkVersion = 36
-        ndkVersion = "29.0.13113456"
-        // Firebase Android BoM 35 (React Native Firebase 27) ships Kotlin 2.4 metadata
-        kotlinVersion = "2.4.21"
+        targetSdkVersion = 37
+        ndkVersion = "30.0.16248370"
+        // Firebase Android BoM 35 (React Native Firebase 27) ships Kotlin 2.4+ metadata
+        kotlinVersion = "2.5.0"
         // async-storage's built-in KSP table stops at Kotlin 2.2; KSP 2.3.x is version-independent
-        kspVersion = "2.3.14"
+        kspVersion = "2.3.16"
     }
     repositories {
         google()
         mavenCentral()
     }
     dependencies {
-        classpath("com.android.tools.build:gradle:9.2.1")
+        classpath("com.android.tools.build:gradle:9.5.3")
         classpath("com.facebook.react:react-native-gradle-plugin")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
-        classpath("com.google.gms:google-services:4.4.2")
+        classpath("com.google.gms:google-services:4.6.0")
     }
 }
 

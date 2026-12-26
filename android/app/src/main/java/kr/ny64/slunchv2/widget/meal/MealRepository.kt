@@ -87,8 +87,8 @@ class MealRepository(private val context: Context) {
             override fun onResponse(call: Call, response: Response) {
                 response.use {
                     if (response.isSuccessful) {
-                        val body = response.body?.string()
-                        val mealData = body?.let { parseMealData(it) }
+                        val body = response.body.string()
+                        val mealData = parseMealData(body)
                         if (mealData != null) {
                             cachePrefs.edit().putString(dateKey, mealData).apply()
                             callback(MealResult(mealData, displayDate, offset))
@@ -129,13 +129,11 @@ class MealRepository(private val context: Context) {
             override fun onResponse(call: Call, response: Response) {
                 response.use {
                     if (response.isSuccessful) {
-                        val body = response.body?.string()
-                        if (body != null) {
-                            val mealData = parseMealData(body)
-                            if (mealData != null) {
-                                cachePrefs.edit().putString(dateKey, mealData).apply()
-                                success = true
-                            }
+                        val body = response.body.string()
+                        val mealData = parseMealData(body)
+                        if (mealData != null) {
+                            cachePrefs.edit().putString(dateKey, mealData).apply()
+                            success = true
                         }
                     }
                 }
